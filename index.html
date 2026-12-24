@@ -3,1836 +3,615 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f4">
+<title>Un regalo para mi Cristinita ❤️</title>
 
-<title>Una flor para ti 🌷</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
+* {box-sizing:border-box;margin:0;padding:0}
 
-/* =====================================================
-   CONFIGURACIÓN GENERAL
-===================================================== */
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
-html,body{
-    width:100%;
-    height:100%;
-    overflow:hidden;
-}
-
-body{
-    font-family:"Segoe UI", sans-serif;
-    color:white;
-
-    background:
-        radial-gradient(
-            circle at 50% 30%,
-            #253b35 0%,
-            #111d1b 45%,
-            #060a09 100%
-        );
-}
-
-/* =====================================================
-   ESTRELLAS
-===================================================== */
-
-#estrellas{
-    position:fixed;
-    inset:0;
-    pointer-events:none;
-}
-
-.estrella{
-    position:absolute;
-
-    width:2px;
-    height:2px;
-
-    border-radius:50%;
-    background:white;
-
-    opacity:.35;
-
-    animation:
-        brillo 3s infinite alternate;
-}
-
-@keyframes brillo{
-
-    from{
-        opacity:.15;
-    }
-
-    to{
-        opacity:.8;
-    }
-}
-
-
-/* =====================================================
-   PANTALLA PRINCIPAL
-===================================================== */
-
-.pantalla{
-    position:fixed;
-    inset:0;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    text-align:center;
-
-    padding:20px;
-
-    transition:
-        opacity 1s ease,
-        visibility 1s ease;
-}
-
-.pantalla.oculta{
-    opacity:0;
-    visibility:hidden;
-}
-
-
-/* =====================================================
-   INTRO
-===================================================== */
-
-#intro{
-    z-index:50;
-
-    background:
-        radial-gradient(
-            circle,
-            rgba(70,130,100,.18),
-            transparent 50%
-        ),
-        #060a09;
-}
-
-.intro-contenido{
-    max-width:650px;
-}
-
-.intro-icono{
-    font-size:75px;
-
-    margin-bottom:20px;
-
-    animation:
-        flotar 3s ease-in-out infinite;
-}
-
-@keyframes flotar{
-
-    0%,100%{
-        transform:translateY(0);
-    }
-
-    50%{
-        transform:translateY(-12px);
-    }
-}
-
-h1{
-    font-size:
-        clamp(38px,8vw,70px);
-
-    margin-bottom:20px;
-
-    background:
-        linear-gradient(
-            90deg,
-            #ffffff,
-            #d8f5dc,
-            #ffffff
-        );
-
-    -webkit-background-clip:text;
-    -webkit-text-fill-color:transparent;
-}
-
-.intro-contenido p{
-    color:#cbd7d0;
-
-    font-size:18px;
-
-    line-height:1.8;
-
-    margin-bottom:35px;
-}
-
-
-/* =====================================================
-   BOTONES
-===================================================== */
-
-button{
-    border:none;
-
-    padding:16px 32px;
-
-    border-radius:50px;
-
-    color:white;
-
-    font-size:16px;
-
-    font-weight:bold;
-
-    cursor:pointer;
-
-    background:
-        linear-gradient(
-            135deg,
-            #4c9b6c,
-            #78bd85
-        );
-
-    box-shadow:
-        0 10px 35px rgba(80,180,110,.25);
-
-    transition:.3s;
-}
-
-button:hover{
-    transform:
-        translateY(-3px)
-        scale(1.03);
-
-    box-shadow:
-        0 15px 45px rgba(80,180,110,.4);
-}
-
-button:active{
-    transform:scale(.96);
-}
-
-
-/* =====================================================
-   JARDÍN
-===================================================== */
-
-#jardin{
-    z-index:10;
-
-    flex-direction:column;
-
-    background:
-        linear-gradient(
-            to bottom,
-            transparent 0%,
-            rgba(20,45,28,.15) 60%,
-            rgba(25,55,30,.35) 100%
-        );
-}
-
-.titulo{
-    position:absolute;
-
-    top:25px;
-
-    width:90%;
-
-    z-index:20;
-}
-
-.titulo h2{
-    font-size:
-        clamp(25px,5vw,42px);
-
-    margin-bottom:8px;
-}
-
-.titulo p{
-    color:#b9cfc1;
-
-    font-size:14px;
-}
-
-
-/* =====================================================
-   SUELO
-===================================================== */
-
-.suelo{
-    position:absolute;
-
-    bottom:0;
-    left:0;
-
-    width:100%;
-    height:28%;
-
-    background:
-        linear-gradient(
-            to top,
-            #101b12,
-            #17291b
-        );
-
-    border-radius:
-        50% 50% 0 0 /
-        15% 15% 0 0;
-}
-
-
-/* =====================================================
-   PLANTAS
-===================================================== */
-
-.planta{
-    position:absolute;
-
-    bottom:70px;
-
-    width:200px;
-    height:430px;
-
-    transform-origin:
-        bottom center;
-
-    transition:
-        transform 1s ease;
-}
-
-/* posiciones */
-
-#hibisco{
-    left:5%;
-}
-
-#lirio{
-    left:50%;
-
-    transform:
-        translateX(-50%);
-}
-
-#dalia{
-    right:5%;
-}
-
-
-/* =====================================================
-   SEMILLA
-===================================================== */
-
-.semilla{
-    position:absolute;
-
-    bottom:0;
-    left:50%;
-
-    width:18px;
-    height:12px;
-
-    transform:
-        translateX(-50%);
-
-    border-radius:
-        50% 50% 45% 45%;
-
-    background:
-        linear-gradient(
-            135deg,
-            #6d4925,
-            #a06c38
-        );
-
-    transition:
-        opacity .5s,
-        transform .8s;
-}
-
-.planta.creciendo .semilla{
-    opacity:0;
-
-    transform:
-        translateX(-50%)
-        scale(.2);
-}
-
-
-/* =====================================================
-   TALLO
-===================================================== */
-
-.tallo{
-    position:absolute;
-
-    bottom:4px;
-    left:50%;
-
-    width:9px;
-    height:0;
-
-    transform:
-        translateX(-50%);
-
-    transform-origin:
-        bottom;
-
-    border-radius:20px;
-
-    background:
-        linear-gradient(
-            to right,
-            #275b38,
-            #71a76a,
-            #275b38
-        );
-
-    transition:
-        height 2s cubic-bezier(.2,.8,.2,1);
-}
-
-.planta.creciendo .tallo{
-    height:285px;
-}
-
-
-/* =====================================================
-   HOJAS
-===================================================== */
-
-.hoja{
-    position:absolute;
-
-    width:55px;
-    height:30px;
-
-    opacity:0;
-
-    background:
-        linear-gradient(
-            135deg,
-            #4e9655,
-            #1f5d32
-        );
-
-    border-radius:
-        100% 0 100% 0;
-
-    transition:
-        opacity .7s,
-        transform .8s;
-}
-
-.hoja.izquierda{
-    left:calc(50% - 55px);
-    bottom:145px;
-
-    transform:
-        rotate(-35deg)
-        scale(0);
-}
-
-.hoja.derecha{
-    right:calc(50% - 55px);
-    bottom:190px;
-
-    transform:
-        rotate(35deg)
-        scale(0);
-}
-
-.planta.creciendo .hoja{
-    opacity:1;
-}
-
-.planta.creciendo .hoja.izquierda{
-    transform:
-        rotate(-35deg)
-        scale(1);
-}
-
-.planta.creciendo .hoja.derecha{
-    transform:
-        rotate(35deg)
-        scale(1);
-}
-
-
-/* =====================================================
-   FLOR
-===================================================== */
-
-.flor{
-    position:absolute;
-
-    top:30px;
-    left:50%;
-
-    width:130px;
-    height:130px;
-
-    transform:
-        translateX(-50%)
-        scale(0);
-
-    opacity:0;
-
-    transition:
-        transform 1.5s cubic-bezier(.2,1.5,.4,1),
-        opacity 1s;
-
-    transform-origin:center;
-}
-
-.planta.adulta .flor{
-    opacity:1;
-
-    transform:
-        translateX(-50%)
-        scale(1);
-}
-
-
-/* =====================================================
-   HIBISCO
-===================================================== */
-
-.hibisco-petalo{
-    position:absolute;
-
-    width:70px;
-    height:90px;
-
-    left:50%;
-    top:50%;
-
-    transform-origin:
-        50% 100%;
-
-    border-radius:
-        70% 70% 45% 45%;
-
-    background:
-        linear-gradient(
-            135deg,
-            #ff6f91,
-            #d51f57
-        );
-
-    box-shadow:
-        inset 0 0 15px rgba(255,255,255,.2);
+body {
+  min-height:100vh;
+  background:linear-gradient(150deg,#fff0f4,#fce1e9,#fff8ef);
+  color:#754657;
+  font-family:Poppins,sans-serif;
+  overflow-x:hidden;
 }
 
-.hibisco-petalo:nth-child(1){
-    transform:
-        translate(-50%,-100%)
-        rotate(0deg)
-        translateY(-12px);
-}
-
-.hibisco-petalo:nth-child(2){
-    transform:
-        translate(-50%,-100%)
-        rotate(72deg)
-        translateY(-12px);
-}
-
-.hibisco-petalo:nth-child(3){
-    transform:
-        translate(-50%,-100%)
-        rotate(144deg)
-        translateY(-12px);
-}
-
-.hibisco-petalo:nth-child(4){
-    transform:
-        translate(-50%,-100%)
-        rotate(216deg)
-        translateY(-12px);
-}
-
-.hibisco-petalo:nth-child(5){
-    transform:
-        translate(-50%,-100%)
-        rotate(288deg)
-        translateY(-12px);
-}
-
-.hibisco-centro{
-    position:absolute;
-
-    left:50%;
-    top:50%;
-
-    width:24px;
-    height:24px;
-
-    transform:
-        translate(-50%,-50%);
-
-    border-radius:50%;
-
-    background:#f7c85c;
-
-    box-shadow:
-        0 0 15px #ffd96a;
-}
-
-
-/* =====================================================
-   LIRIO
-===================================================== */
-
-.lirio-petalo{
-    position:absolute;
-
-    left:50%;
-    top:50%;
-
-    width:43px;
-    height:105px;
+.hidden {display:none !important}
 
-    transform-origin:
-        50% 100%;
-
-    border-radius:
-        50% 50% 40% 40%;
-
-    background:
-        linear-gradient(
-            135deg,
-            #fff9dc,
-            #f4df93
-        );
+.screen {
+  width:90%;
+  max-width:440px;
+  min-height:100vh;
+  margin:auto;
+  padding:40px 0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  animation:showScreen .9s ease both;
 }
 
-.lirio-petalo:nth-child(1){
-    transform:
-        translate(-50%,-100%)
-        rotate(0deg);
+@keyframes showScreen {
+  from {opacity:0;transform:translateY(22px) scale(.98)}
+  to {opacity:1;transform:translateY(0) scale(1)}
 }
 
-.lirio-petalo:nth-child(2){
-    transform:
-        translate(-50%,-100%)
-        rotate(60deg);
+h1 {
+  font-family:'Great Vibes',cursive;
+  font-size:60px;
+  font-weight:400;
+  color:#b76d87;
+  margin:18px 0;
 }
 
-.lirio-petalo:nth-child(3){
-    transform:
-        translate(-50%,-100%)
-        rotate(120deg);
+p {
+  font-family:'Playfair Display',serif;
+  font-size:16px;
+  line-height:1.8;
 }
 
-.lirio-petalo:nth-child(4){
-    transform:
-        translate(-50%,-100%)
-        rotate(180deg);
+.top {
+  font-size:11px;
+  letter-spacing:4px;
+  color:#b77b91;
 }
 
-.lirio-petalo:nth-child(5){
-    transform:
-        translate(-50%,-100%)
-        rotate(240deg);
+.heart {
+  font-size:35px;
+  margin:20px;
+  animation:pulse 1.8s infinite;
 }
-
-.lirio-petalo:nth-child(6){
-    transform:
-        translate(-50%,-100%)
-        rotate(300deg);
-}
-
-.lirio-centro{
-    position:absolute;
 
-    left:50%;
-    top:50%;
-
-    width:25px;
-    height:25px;
-
-    transform:
-        translate(-50%,-50%);
-
-    border-radius:50%;
-
-    background:#e6a63b;
+@keyframes pulse {
+  50% {transform:scale(1.2)}
 }
-
-
-/* =====================================================
-   DALIA
-===================================================== */
 
-.dalia{
-    position:absolute;
-
-    left:50%;
-    top:50%;
-
-    width:120px;
-    height:120px;
-
-    transform:
-        translate(-50%,-50%);
+.box {
+  width:100%;
+  background:#ffffffc9;
+  border:1px solid #e9bdca;
+  border-radius:25px;
+  padding:30px 20px;
+  margin-top:20px;
+  box-shadow:0 12px 35px #b97b8b22;
 }
-
-.dalia-petalo{
-    position:absolute;
-
-    left:50%;
-    top:50%;
-
-    width:22px;
-    height:55px;
 
-    transform-origin:
-        50% 100%;
-
-    border-radius:
-        50% 50% 35% 35%;
-
-    background:
-        linear-gradient(
-            135deg,
-            #e783ff,
-            #8e3cc5
-        );
+.gift {
+  font-size:90px;
+  margin:22px 0;
+  display:inline-block;
+  animation:float 2s infinite ease-in-out;
 }
 
-.dalia-petalo:nth-child(1){
-    transform:
-        translate(-50%,-100%)
-        rotate(0deg);
+@keyframes float {
+  0%,100% {transform:translateY(0)}
+  50% {transform:translateY(-10px)}
 }
 
-.dalia-petalo:nth-child(2){
-    transform:
-        translate(-50%,-100%)
-        rotate(30deg);
+button {
+  background:#bd8298;
+  color:white;
+  border:0;
+  border-radius:30px;
+  padding:14px 24px;
+  font-family:Poppins,sans-serif;
+  margin-top:22px;
+  font-size:14px;
+  cursor:pointer;
+  box-shadow:0 5px 15px #b76d8930;
 }
 
-.dalia-petalo:nth-child(3){
-    transform:
-        translate(-50%,-100%)
-        rotate(60deg);
-}
+button:active {transform:scale(.95)}
 
-.dalia-petalo:nth-child(4){
-    transform:
-        translate(-50%,-100%)
-        rotate(90deg);
+.timer {
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  margin:25px 0;
 }
 
-.dalia-petalo:nth-child(5){
-    transform:
-        translate(-50%,-100%)
-        rotate(120deg);
+.time-box {
+  background:#fff0f5;
+  border:1px solid #e6bdcd;
+  padding:12px 8px;
+  border-radius:12px;
+  min-width:62px;
 }
 
-.dalia-petalo:nth-child(6){
-    transform:
-        translate(-50%,-100%)
-        rotate(150deg);
+.time-box strong {
+  display:block;
+  color:#b76d89;
+  font-size:25px;
 }
 
-.dalia-petalo:nth-child(7){
-    transform:
-        translate(-50%,-100%)
-        rotate(180deg);
+.time-box span {
+  font-size:9px;
+  letter-spacing:1px;
 }
 
-.dalia-petalo:nth-child(8){
-    transform:
-        translate(-50%,-100%)
-        rotate(210deg);
+.lights {
+  color:#d6a75c;
+  letter-spacing:8px;
+  margin:15px;
+  animation:glow 1.5s infinite alternate;
 }
 
-.dalia-petalo:nth-child(9){
-    transform:
-        translate(-50%,-100%)
-        rotate(240deg);
+@keyframes glow {
+  from {opacity:.4}
+  to {opacity:1;text-shadow:0 0 15px #e5b85e}
 }
 
-.dalia-petalo:nth-child(10){
-    transform:
-        translate(-50%,-100%)
-        rotate(270deg);
+.footer {
+  font-family:'Great Vibes',cursive;
+  font-size:30px;
+  margin-top:30px;
+  color:#bd8298;
 }
 
-.dalia-petalo:nth-child(11){
-    transform:
-        translate(-50%,-100%)
-        rotate(300deg);
+.snow {
+  position:fixed;
+  top:-20px;
+  color:#fff;
+  text-shadow:0 0 5px #dba9b9;
+  pointer-events:none;
+  z-index:10;
+  animation:fall linear infinite;
 }
 
-.dalia-petalo:nth-child(12){
-    transform:
-        translate(-50%,-100%)
-        rotate(330deg);
+@keyframes fall {
+  to {transform:translateY(110vh) rotate(360deg)}
 }
-
-.dalia-centro{
-    position:absolute;
-
-    left:50%;
-    top:50%;
-
-    width:28px;
-    height:28px;
 
-    transform:
-        translate(-50%,-50%);
+/* CARTA ORIGINAL DE GITHUB */
 
-    border-radius:50%;
-
-    background:
-        radial-gradient(
-            circle,
-            #ffe59a,
-            #d99527
-        );
+#finalScreen {
+  width:100%;
+  min-height:100vh;
+  animation:showScreen 1.2s ease both;
 }
-
-
-/* =====================================================
-   NOMBRES DE FLORES
-===================================================== */
-
-.nombre-flor{
-    position:absolute;
-
-    bottom:-45px;
-
-    left:50%;
-
-    transform:
-        translateX(-50%);
-
-    white-space:nowrap;
-
-    font-size:15px;
-
-    color:#c8d9ce;
-
-    opacity:0;
 
-    transition:1s;
+#finalScreen .original-container {
+  width:90%;
+  max-width:420px;
+  margin:auto;
+  padding:55px 0 45px;
+  text-align:center;
 }
 
-.planta.adulta .nombre-flor{
-    opacity:1;
+#finalScreen .original-top {
+  font-size:11px;
+  letter-spacing:4px;
+  color:#b77b91;
 }
 
-
-/* =====================================================
-   MENSAJE
-===================================================== */
-
-.mensaje{
-    position:fixed;
-
-    left:50%;
-    bottom:25px;
-
-    transform:
-        translateX(-50%);
-
-    width:min(600px,90%);
-
-    text-align:center;
-
-    color:#d4dfd8;
-
-    font-size:15px;
-
-    opacity:0;
-
-    transition:1s;
-
-    z-index:30;
+#finalScreen .original-title {
+  font-family:'Great Vibes',cursive;
+  font-size:65px;
+  font-weight:400;
+  color:#b76d87;
+  margin:18px 0 5px;
 }
 
-.mensaje.visible{
-    opacity:1;
+#finalScreen .subtitle {
+  font-family:'Playfair Display',serif;
+  font-size:17px;
+  color:#916579;
 }
-
 
-/* =====================================================
-   MODAL
-===================================================== */
-
-.modal{
-    position:fixed;
-
-    inset:0;
-
-    display:flex;
-
-    justify-content:center;
-    align-items:center;
-
-    padding:20px;
-
-    background:
-        rgba(0,0,0,.7);
-
-    backdrop-filter:blur(10px);
-
-    opacity:0;
-    visibility:hidden;
-
-    transition:.5s;
-
-    z-index:100;
+#finalScreen .original-heart {
+  font-size:35px;
+  margin:20px;
+  animation:pulse 1.8s infinite;
 }
 
-.modal.visible{
-    opacity:1;
-    visibility:visible;
+#finalScreen .original-box {
+  background:#ffffffb8;
+  border:1px solid #e9bdca;
+  border-radius:25px;
+  padding:30px 20px;
+  margin-top:20px;
+  box-shadow:0 12px 35px #b97b8b22;
 }
-
-.tarjeta{
-    width:min(500px,95%);
 
-    padding:40px 30px;
-
-    border-radius:25px;
-
-    text-align:center;
-
-    background:
-        linear-gradient(
-            145deg,
-            #1d2b23,
-            #101813
-        );
-
-    border:
-        1px solid rgba(255,255,255,.12);
-
-    box-shadow:
-        0 30px 100px rgba(0,0,0,.6);
-
-    transform:scale(.8);
-
-    transition:.5s;
+#finalScreen .original-gift {
+  font-size:100px;
+  cursor:pointer;
+  display:inline-block;
+  transition:.4s;
 }
 
-.modal.visible .tarjeta{
-    transform:scale(1);
+#finalScreen .original-gift:active {
+  transform:scale(.85);
 }
 
-.tarjeta .emoji{
-    font-size:70px;
-
-    margin-bottom:15px;
+#finalScreen .hint {
+  font-size:12px;
+  margin-top:10px;
+  color:#a77a8c;
 }
-
-.tarjeta h3{
-    font-size:30px;
 
-    margin-bottom:15px;
-
-    color:#bde8c7;
+#finalScreen .letter {
+  display:none;
+  margin-top:25px;
+  background:#fff9f7;
+  border:1px solid #f0d6dc;
+  border-radius:18px;
+  padding:25px 20px;
+  text-align:left;
+  animation:showLetter .8s ease;
 }
-
-.tarjeta p{
-    color:#d7ded9;
-
-    line-height:1.8;
 
-    margin-bottom:25px;
+@keyframes showLetter {
+  from {opacity:0;transform:translateY(15px)}
+  to {opacity:1;transform:translateY(0)}
 }
 
-
-/* =====================================================
-   BOTÓN FINAL
-===================================================== */
-
-#botonFinal{
-    display:none;
-
-    position:fixed;
-
-    left:50%;
-    bottom:105px;
-
-    transform:translateX(-50%);
-
-    z-index:40;
-
-    white-space:nowrap;
+#finalScreen .letter h2 {
+  font-family:'Great Vibes',cursive;
+  font-size:38px;
+  text-align:center;
+  color:#bd8298;
+  font-weight:400;
+  margin-bottom:18px;
 }
-
-/* =====================================================
-   CORAZONES
-===================================================== */
-
-.corazon{
-    position:fixed;
-
-    bottom:-40px;
-
-    pointer-events:none;
 
-    z-index:200;
-
-    animation:
-        subir 5s linear forwards;
+#finalScreen .letter p {
+  font-family:'Playfair Display',serif;
+  font-size:16px;
+  line-height:1.9;
+  white-space:pre-line;
 }
-
-@keyframes subir{
-
-    0%{
-        transform:
-            translateY(0)
-            scale(.5)
-            rotate(0);
-
-        opacity:0;
-    }
-
-    15%{
-        opacity:1;
-    }
-
-    100%{
-        transform:
-            translateY(-110vh)
-            scale(1.3)
-            rotate(360deg);
 
-        opacity:0;
-    }
+#finalScreen .signature {
+  text-align:right;
+  font-family:'Great Vibes',cursive;
+  font-size:30px;
+  color:#bd8298;
+  margin-top:20px;
 }
-
-
-/* =====================================================
-   RESPONSIVE
-===================================================== */
-
-@media(max-width:700px){
-
-    html,
-    body {
-        width: 100%;
-        height: 100%;
-        height: 100dvh;
-        overflow: hidden;
-    }
-
-    /* ================================
-       TÍTULO
-    ================================= */
-
-    .titulo {
-        position: absolute;
-        top: 24px;
-        width: 94%;
-    }
-
-    .titulo h2 {
-        font-size: 27px;
-        line-height: 1.2;
-        margin-bottom: 7px;
-    }
-
-    .titulo p {
-        font-size: 14px;
-        line-height: 1.4;
-    }
-
-
-    /* ================================
-       SUELO
-    ================================= */
-
-    .suelo {
-        height: 21%;
-    }
-
-
-    /* ================================
-       PLANTAS
-    ================================= */
-
-    .planta {
-        width: 150px;
-        height: 350px;
-
-        bottom: 150px;
-
-        transform: scale(0.58);
-
-        transform-origin: bottom center;
-    }
-
-
-    /* ================================
-       🌺 HIBISCO
-    ================================= */
-
-    #hibisco {
-        left: -22px;
-
-        transform: scale(0.58);
-    }
-
-
-    /* ================================
-       🌸 LIRIO
-    ================================= */
-
-    #lirio {
-        left: 50%;
-
-        transform:
-            translateX(-50%)
-            scale(0.58);
-    }
-
-
-    /* ================================
-       🌼 DALIA
-    ================================= */
-
-    #dalia {
-        right: -22px;
-
-        transform: scale(0.58);
-    }
-
-
-    /* ================================
-       NOMBRES
-       
-       En teléfono los ocultamos para
-       que no choquen con el mensaje.
-    ================================= */
-
-    .nombre-flor {
-        display: none;
-    }
-
-
-    /* ================================
-       MENSAJE FINAL
-    ================================= */
-
-    .mensaje {
-        position: fixed;
-
-        left: 50%;
-
-        bottom: 18px;
-
-        width: 94%;
-
-        padding: 4px 8px;
-
-        transform:
-            translateX(-50%);
-
-        text-align: center;
-
-        color: #dce8df;
-
-        font-size: 12px;
-
-        line-height: 1.45;
-
-        opacity: 0;
-
-        transition: 1s;
-
-        z-index: 31;
-
-        pointer-events: none;
-    }
-
-
-    /* ================================
-       BOTÓN FINAL
-
-       Queda arriba del mensaje.
-    ================================= */
-
-    #botonFinal {
-        position: fixed;
-
-        left: 50%;
-
-        bottom: 105px;
-
-        width: 86%;
-
-        max-width: 360px;
-
-        padding: 14px 18px;
-
-        transform:
-            translateX(-50%);
-
-        font-size: 14px;
-
-        line-height: 1.3;
-
-        white-space: normal;
-
-        z-index: 40;
-    }
-
-
-    /* ================================
-       MODAL EN TELÉFONO
-    ================================= */
-
-    .modal {
-        padding: 15px;
-    }
-
-    .tarjeta {
-        width: 94%;
-
-        padding: 30px 22px;
-
-        border-radius: 22px;
-    }
-
-    .tarjeta .emoji {
-        font-size: 60px;
-    }
-
-    .tarjeta h3 {
-        font-size: 25px;
-    }
-
-    .tarjeta p {
-        font-size: 15px;
-        line-height: 1.7;
-    }
-
-
-    /* ================================
-       BOTONES DEL MODAL
-    ================================= */
-
-    .tarjeta button {
-        width: 100%;
-
-        padding: 14px 20px;
-    }
 
+#finalScreen .original-footer {
+  font-family:'Great Vibes',cursive;
+  font-size:30px;
+  margin-top:35px;
+  color:#bd8298;
 }
 
 </style>
 </head>
 
-
 <body>
 
+<div id="snow"></div>
 
-<!-- =====================================================
-     ESTRELLAS
-===================================================== -->
+<!-- ETAPA 1: CONTADOR -->
 
-<div id="estrellas"></div>
+<main class="screen" id="locked">
 
+  <div class="top">UN PEQUEÑO DETALLE PARA TI</div>
 
-<!-- =====================================================
-     INTRO
-===================================================== -->
+  <h1>Para mi Cristinita</h1>
 
-<section
-    id="intro"
-    class="pantalla">
+  <p>Porque la distancia no impide tener detalles bonitos.</p>
 
-    <div class="intro-contenido">
+  <div class="heart">♡</div>
 
-        <div class="intro-icono">
-            🌱
-        </div>
+  <section class="box">
 
-        <h1>
-            Todo comienza con una semilla...
-        </h1>
+    <div class="gift">🎁</div>
 
-        <p>
+    <p>Tengo algo pequeñito que quiero regalarte...</p>
 
-            Algunas cosas bonitas necesitan tiempo
-            para crecer.
+    <p style="margin-top:15px">Tu sorpresa estará disponible en:</p>
 
-            <br><br>
+    <div class="timer">
 
-            Y esta pequeña historia tiene
-            tres flores para ti.
+      <div class="time-box">
+        <strong id="days">00</strong>
+        <span>DÍAS</span>
+      </div>
 
-            🌺 🌸 🌼
+      <div class="time-box">
+        <strong id="hours">00</strong>
+        <span>HORAS</span>
+      </div>
 
-        </p>
+      <div class="time-box">
+        <strong id="minutes">01</strong>
+        <span>MINUTOS</span>
+      </div>
 
-        <button onclick="comenzar()">
-
-            🌱 Plantar la primera semilla
-
-        </button>
+      <div class="time-box">
+        <strong id="seconds">00</strong>
+        <span>SEGUNDOS</span>
+      </div>
 
     </div>
 
-</section>
+    <p style="font-size:12px;color:#a77a8c">
+      🔒 Un poquito de paciencia. Tu regalo está esperando.
+    </p>
+
+  </section>
+
+  <div class="footer">Con mucho cariño ♡</div>
+
+</main>
 
 
-<!-- =====================================================
-     JARDÍN
-===================================================== -->
+<!-- ETAPA 2: ABRIR REGALO -->
 
-<section
-    id="jardin"
-    class="pantalla">
+<main class="screen hidden" id="ready">
 
-    <div class="titulo">
+  <div class="lights">✧ · ✦ · ✧ · ✦</div>
 
-        <h2>
-            Mira cómo crecen 🌱
-        </h2>
+  <div class="gift">🎄</div>
 
-        <p>
-            Cada flor tiene su propia historia...
-        </p>
+  <h1>¡Feliz Navidad!</h1>
 
-    </div>
+  <p>¡Llegó el momento, Cristinita!</p>
 
+  <section class="box">
 
-    <div class="suelo"></div>
+    <div class="gift">🎁</div>
 
+    <p>Hay algo especial preparado para ti.</p>
 
-    <!-- =================================================
-         HIBISCO
-    ================================================= -->
-
-    <div
-        class="planta"
-        id="hibisco"
-        onclick="mostrarMensaje('hibisco')">
-
-        <div class="semilla"></div>
-
-        <div class="tallo"></div>
-
-        <div class="hoja izquierda"></div>
-
-        <div class="hoja derecha"></div>
-
-
-        <div class="flor">
-
-            <div class="hibisco-petalo"></div>
-            <div class="hibisco-petalo"></div>
-            <div class="hibisco-petalo"></div>
-            <div class="hibisco-petalo"></div>
-            <div class="hibisco-petalo"></div>
-
-            <div class="hibisco-centro"></div>
-
-        </div>
-
-        <div class="nombre-flor">
-            🌺 Hibisco
-        </div>
-
-    </div>
-
-
-    <!-- =================================================
-         LIRIO
-    ================================================= -->
-
-    <div
-        class="planta"
-        id="lirio"
-        onclick="mostrarMensaje('lirio')">
-
-        <div class="semilla"></div>
-
-        <div class="tallo"></div>
-
-        <div class="hoja izquierda"></div>
-
-        <div class="hoja derecha"></div>
-
-
-        <div class="flor">
-
-            <div class="lirio-petalo"></div>
-            <div class="lirio-petalo"></div>
-            <div class="lirio-petalo"></div>
-            <div class="lirio-petalo"></div>
-            <div class="lirio-petalo"></div>
-            <div class="lirio-petalo"></div>
-
-            <div class="lirio-centro"></div>
-
-        </div>
-
-        <div class="nombre-flor">
-            🌸 Lirio
-        </div>
-
-    </div>
-
-
-    <!-- =================================================
-         DALIA
-    ================================================= -->
-
-    <div
-        class="planta"
-        id="dalia"
-        onclick="mostrarMensaje('dalia')">
-
-        <div class="semilla"></div>
-
-        <div class="tallo"></div>
-
-        <div class="hoja izquierda"></div>
-
-        <div class="hoja derecha"></div>
-
-
-        <div class="flor">
-
-            <div class="dalia">
-
-                <div class="dalia-petalo"></div>
-                <div class="dalia-petalo"></div>
-                <div class="dalia-petalo"></div>
-                <div class="dalia-petalo"></div>
-                <div class="dalia-petalo"></div>
-                <div class="dalia-petalo"></div>
-                <div class="dalia-petalo"></div>
-                <div class="dalia-petalo"></div>
-                <div class="dalia-petalo"></div>
-                <div class="dalia-petalo"></div>
-                <div class="dalia-petalo"></div>
-                <div class="dalia-petalo"></div>
-
-                <div class="dalia-centro"></div>
-
-            </div>
-
-        </div>
-
-        <div class="nombre-flor">
-            🌼 Dalia
-        </div>
-
-    </div>
-
-
-    <div
-        class="mensaje"
-        id="mensaje">
-
-        Observa cómo cada pequeña semilla
-        se convierte en algo hermoso... 🌱
-
-    </div>
-
-
-    <button
-        id="botonFinal"
-        onclick="finalizar()">
-
-        💗 Descubrir por qué elegí estas flores
-
+    <button onclick="openGift()">
+      Abrir mi regalo 🎁
     </button>
 
-</section>
+  </section>
+
+</main>
 
 
-<!-- =====================================================
-     MODAL
-===================================================== -->
+<!-- ETAPA 3: MENSAJE PREVIO -->
 
-<div
-    class="modal"
-    id="modal">
+<main class="screen hidden" id="giftScreen">
 
-    <div class="tarjeta">
+  <div class="lights">✧ · ✦ · ✧</div>
 
-        <div
-            class="emoji"
-            id="emoji">
-            🌱
+  <div class="gift">💝</div>
+
+  <h1>Un pequeño detalle...</h1>
+
+  <section class="box">
+
+    <p>
+      Espero que te guste este pequeño detallito.
+      Lo preparé con muchísimo cariño,
+      pensando en sacarte una sonrisa. ❤️
+    </p>
+
+    <p style="margin-top:15px">
+      Ahora sí, tengo algo que quiero mostrarte...
+    </p>
+
+    <button onclick="revealMessage()">
+      Revelar mensaje 💌
+    </button>
+
+  </section>
+
+</main>
+
+
+<!-- ETAPA 4: HTML ORIGINAL INTEGRADO -->
+
+<section id="finalScreen" class="hidden">
+
+  <main class="original-container">
+
+    <div class="original-top">UN PEQUEÑO DETALLE PARA TI</div>
+
+    <h1 class="original-title">Para mi Cristinita</h1>
+
+    <p class="subtitle">
+      Porque la distancia no impide tener detalles bonitos.
+    </p>
+
+    <div class="original-heart">♡</div>
+
+    <section class="original-box">
+
+      <p style="font-size:14px">
+        Tengo algo pequeñito que quiero regalarte...
+      </p>
+
+      <div
+        class="original-gift"
+        id="originalGift"
+        onclick="openOriginalGift()">
+        🎁
+      </div>
+
+      <p class="hint" id="originalHint">
+        Toca la cajita para descubrir tu sorpresa.
+      </p>
+
+      <div class="letter" id="originalLetter">
+
+        <h2>Una cartita para ti</h2>
+
+        <p id="originalMessage"></p>
+
+        <div class="signature">
+          Con cariño, Benjita ♡
         </div>
 
-        <h3 id="tituloModal">
-            Una flor...
-        </h3>
+      </div>
 
-        <p id="textoModal">
-        </p>
+    </section>
 
-        <button onclick="cerrarModal()">
-
-            ❤️ Continuar
-
-        </button>
-
+    <div class="original-footer">
+      Feliz Navidad, preciosa.
     </div>
 
-</div>
+    <p style="font-size:10px;margin-top:12px;color:#b58b99">
+      Navidad 2026 · Un regalo hecho con mucho cariño.
+    </p>
+
+  </main>
+
+</section>
 
 
 <script>
 
-/* =====================================================
-   ESTRELLAS
-===================================================== */
+// ======================================
+// CONFIGURACIÓN DE LA PRUEBA
+// ======================================
 
-const estrellas =
-    document.getElementById("estrellas");
+// TRUE = prueba de un minuto.
+// FALSE = desbloqueo el 25 de diciembre
+// a las 00:00, hora de Chile continental.
 
-for(let i=0;i<100;i++){
+const MODO_PRUEBA = true;
 
-    const estrella =
-        document.createElement("div");
+const target = MODO_PRUEBA
+  ? Date.now() + 60000
+  : new Date("2026-12-25T00:00:00-03:00").getTime();
 
-    estrella.className="estrella";
 
-    estrella.style.left =
-        Math.random()*100+"%";
+// ======================================
+// CAMBIOS DE PANTALLA
+// ======================================
 
-    estrella.style.top =
-        Math.random()*100+"%";
+function changeScreen(oldId,newId) {
 
-    estrella.style.animationDelay =
-        Math.random()*3+"s";
+  const oldScreen = document.getElementById(oldId);
+  const newScreen = document.getElementById(newId);
 
-    estrellas.appendChild(estrella);
+  oldScreen.classList.add("hidden");
+  newScreen.classList.remove("hidden");
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
 }
 
 
-/* =====================================================
-   VARIABLES
-===================================================== */
+// ======================================
+// CONTADOR
+// ======================================
 
-let floresCrecidas = 0;
+function updateTimer() {
 
+  const remaining = Math.max(0,target-Date.now());
 
-/* =====================================================
-   COMENZAR
-===================================================== */
+  const days = Math.floor(remaining/86400000);
+  const hours = Math.floor((remaining%86400000)/3600000);
+  const minutes = Math.floor((remaining%3600000)/60000);
+  const seconds = Math.floor((remaining%60000)/1000);
 
-function comenzar(){
+  document.getElementById("days").textContent =
+    String(days).padStart(2,"0");
 
-    document
-        .getElementById("intro")
-        .classList
-        .add("oculta");
+  document.getElementById("hours").textContent =
+    String(hours).padStart(2,"0");
 
-    document
-        .getElementById("jardin")
-        .classList
-        .add("visible");
+  document.getElementById("minutes").textContent =
+    String(minutes).padStart(2,"0");
 
-    document
-        .getElementById("jardin")
-        .classList
-        .remove("oculta");
+  document.getElementById("seconds").textContent =
+    String(seconds).padStart(2,"0");
 
-    document
-        .getElementById("mensaje")
-        .classList
-        .add("visible");
+  if(remaining <= 0) {
 
-    iniciarCrecimiento();
+    clearInterval(timer);
+
+    changeScreen("locked","ready");
+
+  }
 
 }
 
-
-/* =====================================================
-   CRECIMIENTO SECUENCIAL
-===================================================== */
-
-function iniciarCrecimiento(){
-
-    const hibisco =
-        document.getElementById("hibisco");
-
-    const lirio =
-        document.getElementById("lirio");
-
-    const dalia =
-        document.getElementById("dalia");
+const timer = setInterval(updateTimer,200);
+updateTimer();
 
 
-    /*
-       Primero crece el hibisco
-    */
+// ======================================
+// ABRIR EL REGALO
+// ======================================
 
-    setTimeout(()=>{
-
-        crecerPlanta(hibisco);
-
-    },1000);
-
-
-    /*
-       Después el lirio
-    */
-
-    setTimeout(()=>{
-
-        crecerPlanta(lirio);
-
-    },4500);
-
-
-    /*
-       Finalmente la dalia
-    */
-
-    setTimeout(()=>{
-
-        crecerPlanta(dalia);
-
-    },8000);
-
+function openGift() {
+  changeScreen("ready","giftScreen");
 }
 
 
-/* =====================================================
-   CRECER UNA PLANTA
-===================================================== */
+// ======================================
+// MENSAJE ORIGINAL
+// ======================================
 
-function crecerPlanta(planta){
+const mensaje = `Mi Cristinita:
+Mi querida Cristinita: ❤️
 
-    planta.classList.add("creciendo");
+Quería regalarte algo diferente esta Navidad. Aunque hoy nos separen algunos kilómetros, quiero hacerte llegar un poquito de mi cariño y un abrazo enorme.
 
+Ojalá pudiera estar cerquita de ti, compartir una linda noche, sacarte sonrisas y celebrar juntos estas fechas tan especiales.
 
-    /*
-       Después de que crezca
-       aparece la flor.
-    */
+Espero que nunca te falten motivos para sonreír y que puedas sentir todo el cariño que te mando desde aquí.
+Quiero que sepas que te quiero muchísimo y que este pequeño regalito es apenas el comienzo de muchos detallitos bonitos que todavía me gustaría hacerte llegar.
 
-    setTimeout(()=>{
+Por ahora, te mando un abrazo enorme, de esos que ojalá pudieran atravesar la pantalla.
 
-        planta.classList.add("adulta");
+Feliz Navidad, mi niña. ❤️🎄`;
 
-        floresCrecidas++;
-
-        crearCorazones(5);
+document.getElementById("originalMessage").textContent = mensaje;
 
 
-        /*
-           Cuando las tres flores
-           son adultas...
-        */
+// ======================================
+// REVELAR LA PÁGINA ORIGINAL
+// ======================================
 
-        if(floresCrecidas === 3){
+function revealMessage() {
 
-            setTimeout(()=>{
-
-                document
-                    .getElementById("botonFinal")
-                    .style.display="block";
-
-            },1500);
-
-        }
-
-    },2300);
+  changeScreen("giftScreen","finalScreen");
 
 }
 
 
-/* =====================================================
-   MENSAJES DE CADA FLOR
-===================================================== */
+// ======================================
+// ABRIR CAJITA ORIGINAL
+// ======================================
 
-const mensajes={
+function openOriginalGift() {
 
-    hibisco:{
+  document.getElementById("originalGift").textContent = "💝";
 
-        emoji:"🌺",
+  document.getElementById("originalLetter").style.display = "block";
 
-        titulo:
-            "El Hibisco — Admiración",
+  document.getElementById("originalHint").textContent =
+    "Una pequeña sorpresa hecha especialmente para ti ♡";
 
-        texto:
-            "Elegí el hibisco porque es una flor " +
-            "que llama la atención sin pedirla. " +
-            "Tiene algo especial, algo que hace " +
-            "imposible no mirarla. " +
-            "Y eso me recuerda a ti: " +
-            "hay algo en ti que simplemente " +
-            "hace que quiera mirarte y conocerte más."
-
-    },
-
-    lirio:{
-
-        emoji:"🌸",
-
-        titulo:
-            "El Lirio — Ternura",
-
-        texto:
-            "Elegí el lirio porque representa " +
-            "la delicadeza y la belleza de " +
-            "las pequeñas cosas. " +
-            "Me gusta la tranquilidad que siento " +
-            "cuando estoy contigo y esos pequeños " +
-            "momentos que quizás parecen simples, " +
-            "pero que para mí significan mucho."
-
-    },
-
-    dalia:{
-
-        emoji:"🌼",
-
-        titulo:
-            "La Dalia — Algo que crece",
-
-        texto:
-            "Elegí la dalia porque tiene muchas capas, " +
-            "y mientras más la miras, más descubres. " +
-            "Así siento que eres tú. " +
-            "Mientras más te conozco, más razones " +
-            "encuentro para quererte cerca de mi vida."
-
-    }
-
-};
-
-
-/* =====================================================
-   MOSTRAR MENSAJE
-===================================================== */
-
-function mostrarMensaje(flor){
-
-    const datos =
-        mensajes[flor];
-
-    document
-        .getElementById("emoji")
-        .textContent =
-        datos.emoji;
-
-    document
-        .getElementById("tituloModal")
-        .textContent =
-        datos.titulo;
-
-    document
-        .getElementById("textoModal")
-        .textContent =
-        datos.texto;
-
-    document
-        .getElementById("modal")
-        .classList
-        .add("visible");
+  document.getElementById("originalGift").onclick = null;
 
 }
 
 
-/* =====================================================
-   CERRAR MODAL
-===================================================== */
+// ======================================
+// NIEVE NAVIDEÑA
+// ======================================
 
-function cerrarModal(){
+for(let i=0;i<35;i++){
 
-    document
-        .getElementById("modal")
-        .classList
-        .remove("visible");
+  const s=document.createElement("div");
 
-}
+  s.className="snow";
+  s.textContent="❄";
 
+  s.style.left=Math.random()*100+"vw";
+  s.style.fontSize=(10+Math.random()*12)+"px";
+  s.style.animationDuration=(6+Math.random()*8)+"s";
+  s.style.animationDelay=(-Math.random()*10)+"s";
 
-/* =====================================================
-   FINAL
-===================================================== */
-
-function finalizar(){
-
-    const mensaje =
-        document.getElementById("mensaje");
-
-    mensaje.innerHTML = `
-        🌺 Hibisco — porque me haces admirarte.<br>
-        🌸 Lirio — porque haces especiales los pequeños momentos.<br>
-        🌼 Dalia — porque quiero seguir descubriendo todo lo que eres.<br>
-    `;
-
-    crearCorazones(50);
-
-}
-
-
-/* =====================================================
-   CORAZONES
-===================================================== */
-
-function crearCorazon(){
-
-    const corazon =
-        document.createElement("div");
-
-    corazon.className="corazon";
-
-    const emojis=[
-        "❤️",
-        "💗",
-        "💕",
-        "🌸",
-        "🌺",
-        "🌼"
-    ];
-
-    corazon.textContent =
-        emojis[
-            Math.floor(
-                Math.random()*emojis.length
-            )
-        ];
-
-    corazon.style.left =
-        Math.random()*100+"vw";
-
-    corazon.style.fontSize =
-        (Math.random()*25+15)+"px";
-
-    corazon.style.animationDuration =
-        (Math.random()*3+4)+"s";
-
-    document.body.appendChild(corazon);
-
-    setTimeout(()=>{
-        corazon.remove();
-    },7000);
-
-}
-
-
-function crearCorazones(cantidad){
-
-    for(let i=0;i<cantidad;i++){
-
-        setTimeout(
-            crearCorazon,
-            i*80
-        );
-
-    }
+  document.getElementById("snow").appendChild(s);
 
 }
 
